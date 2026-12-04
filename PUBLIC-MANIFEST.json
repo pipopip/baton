@@ -7,22 +7,22 @@
       "output_sha256": "78876386471ea8d442f7404e7aa53e90aa6b5e331ac066c0b3979733187668de"
     },
     "CONTRIBUTING.md": {
-      "output_sha256": "7294f05c816c08a7785f3b0c54ae64e642b87eceaa15228f40a5809f483045d1"
+      "output_sha256": "5d4a903b4676fe53b7515c24fc77f173d7d27a5b7b003e9f71e0554856f47267"
     },
     "LICENSE": {
       "output_sha256": "3ef007108fa6105fb5f85c3c6570011b23a23199908b4298c159ddff159196f9"
     },
     "README.md": {
-      "output_sha256": "cd64b3acb1006f8f3fb9d986e9e87fa14ef3f3a15cb802a701d8a15d62df7d25"
+      "output_sha256": "6c8ec641ce54e9bcef8c81988aa52aca88710634fa2f8e78df334d89d2eab033"
     },
     "ROADMAP.md": {
-      "output_sha256": "8022c5c5d3afcbf8259407ef88ff23b9a56a19aeea0f699244044c6776a01ee5"
+      "output_sha256": "8a0d67cf798eaccf2828ebe4e733dda604dc534f130eaa5d78af8ec105f97cce"
     },
     "SECURITY.md": {
       "output_sha256": "6cd34b979db365f2d59dcce4acf59c3b94250672d503c69d69906bb5dfbafe3e"
     },
     "SUPPORT.md": {
-      "output_sha256": "a842fbf5b843b147a9356c0909071d126bb4ecc2403662054d5fcf1d4dc0772e"
+      "output_sha256": "263042d5e872d691bfff63045e04fc3d6199f50159ea765b8e7408971ddfb8a2"
     },
     "accounts.toml": {
       "output_sha256": "881d732db02ec04d3d5cd1bfa187b1ad5e3401bf0b4d4677ef18ed49e2af4a74"
@@ -201,6 +201,9 @@
     "bt.py": {
       "output_sha256": "6c6e505dd6ca674f260549bb5a05f2777ce66892302ef204f05ea22c0266e3f2"
     },
+    "bt.sh": {
+      "output_sha256": "2f6b9f7a8d99eaab14d871502c7035be4b4e9f7f9f114bca91d48bd50b8e9fef"
+    },
     "compute_guard.py": {
       "output_sha256": "e0070659e5fa8851a11fbf1b5dcb5589bab5e9870f4d614d5d0dd4d1a9e357ba"
     },
@@ -219,11 +222,14 @@
     "inbox_check.cmd": {
       "output_sha256": "e099af00eba4d0c3abd0d857f086544573ae50c80dda4deba4f74a1ccf1f50fe"
     },
+    "inbox_check.py": {
+      "output_sha256": "3921e85a8f87b419ea2a5decdf2d9c42e355caa0c5de5285ef0578cb85f85ac5"
+    },
     "mods/compute-queue/.claude-plugin/plugin.json": {
       "output_sha256": "eb182810c3217456ed16b36a7b09f70529c93577c2a4b0f28dadf4fb9d3e0830"
     },
     "mods/compute-queue/README.md": {
-      "output_sha256": "87b19bdf8d62f82ee1006361ed09d3e7ac17452c10e1f74dea5b8b15e4b2d2d3"
+      "output_sha256": "ae4d6a46a76711374828a99cb4aae0fd0cd4efadfee75840420a9c95cd33b05b"
     },
     "mods/compute-queue/bin/artifact_transfer.py": {
       "output_sha256": "0ce1d5479e1999e04c448900853cba285e75fd77ac14ead4af610fef43bb4c0c"

@@ -10,8 +10,12 @@ references, rather than dependencies installed by this distribution:
 - [Agent Deck](https://github.com/asheshgoplani/agent-deck): clear multi-client session states and lifecycle operations. Baton's client compatibility tests and status explanations should grow alongside its supported versions.
 - [Worktrunk](https://worktrunk.dev/): simple worktree lifecycle and shared build caches on supported filesystems. Cache sharing could reduce disk and repeated builds, with separate Windows qualification and ownership-safe cleanup.
 
-Priority follow-ups are configurable host identities/reserves/time windows,
-larger artifact transport with integrity and storage quotas, and a broader
-client-version test matrix. These are not implemented promises in the initial
-snapshot. Resource-policy changes should be measured on the target hosts and
-reconciled with existing jobs before increasing concurrency.
+Two follow-ups named in the first snapshot are now in the code: remote host
+identities, foreground reserves and overnight windows are configurable, and
+returned artifacts have per-file and per-job size limits, bounded streaming and
+SHA-256 verification.
+
+Still open: more than two remote host identities, CI on macOS, and a broader
+client-version test matrix. These are directions, not promises. Resource-policy
+changes should be measured on the target hosts and reconciled with existing
+jobs before increasing concurrency.

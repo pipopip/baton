@@ -1,7 +1,7 @@
 # Compute queue
 
-An optional local controller with Windows workers and user-scoped Linux remote
-workers. It executes commands as the configured operating-system user. It is
+An optional local controller with a local Windows or macOS worker and
+user-scoped Linux remote workers. It executes commands as the configured operating-system user. It is
 not a sandbox for untrusted code or a multi-user authorization service.
 
 ## State and clients
@@ -16,6 +16,13 @@ For Codex, add a local stdio MCP server pointing to
 
 ```powershell
 codex mcp add compute-queue -- python -X utf8 C:\Work\baton\mods\compute-queue\bin\codex_bridge.py
+```
+
+On macOS the same registration uses the checkout's own path, and `python3`
+must be Python 3.12 or newer (the one that ships with macOS is not):
+
+```sh
+codex mcp add compute-queue -- python3 -X utf8 ~/work/baton/mods/compute-queue/bin/codex_bridge.py
 ```
 
 On Windows, native completion delivery also needs `BATON_CODEX_EXE` pointing to
@@ -38,6 +45,28 @@ No host address is built in. A Windows-only job can use `where: "fleet"`,
 CPU slots and a 6 GiB physical/commit-memory reserve. It uses Job Objects for
 CPU, private/committed-memory limits, process-tree lifetime and cancellation.
 The memory cap is not a hard resident-RAM limit.
+
+On a Mac the job uses `platform: "macos"` (or `"portable"`) with the same
+`where` and `candidates`, and the queue is controlled from that Mac. macOS has
+neither cgroups nor Job Objects, so the worker contains a job as a tracked
+process tree: the job runs in its own session, its forks are followed, a guard
+process kills the tree if the runner dies, and the Mac is kept awake while the
+job runs (closing the lid still sleeps it). The differences from Windows matter:
+
+- The worker offers every logical core by default and keeps no RAM reserve.
+  New work is admitted on the kernel's memory pressure level instead.
+- A declared memory cap is enforced by a watchdog, and only while pressure is
+  at warning or critical: the tree is then killed and the job ends with exit
+  137. At normal pressure a job may exceed its cap. A cap the queue derived
+  because none was declared is enforced only at critical pressure, at one and
+  a half times its size. Nothing caps CPU time.
+- A job estimated to run longer than 20 minutes is left to the remote hosts
+  unless the Mac is its only candidate or no remote host could ever take it.
+
+`<state>/fleet/config.json` adjusts the local worker on either platform:
+`laptop_slots`, `laptop_max_minutes` (null or 0 for no limit),
+`laptop_needs_ac` (hold new work on battery; off by default), `enabled`, and on
+Windows `ram_floor_gb` and `commit_floor_gb`.
 
 Legacy `where: "laptop"` jobs need an explicitly configured compatible
 `heavyrun` helper; that historical external helper is not bundled. Use fleet for
