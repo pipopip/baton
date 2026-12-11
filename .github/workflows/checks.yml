@@ -1,9 +1,70 @@
-name: Lightweight checks
-on: [push, pull_request]
+name: Snapshot checks
+on:
+  push:
+    branches: [master]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
 permissions:
   contents: read
+concurrency:
+  group: snapshot-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Verify generated snapshots
+        # Contributors change source directly. Only the maintainer regenerates the manifest.
+        if: github.event_name == 'push' || startsWith(github.head_ref, 'snapshot/')
+        run: |
+          python - <<'PY'
+          from hashlib import sha256
+          import json
+          from pathlib import Path
+          import subprocess
+          files = json.loads(Path('PUBLIC-MANIFEST.json').read_text())['files']
+          tracked = set(subprocess.check_output(['git', 'ls-files', '-z']).decode().split('\0')[:-1])
+          if tracked != set(files) | {'PUBLIC-MANIFEST.json'}:
+              raise SystemExit('Tracked paths differ from the snapshot manifest')
+          for name, record in files.items():
+              path = Path(name)
+              if path.is_symlink() or not path.is_file() or sha256(path.read_bytes()).hexdigest() != record['output_sha256']:
+                  raise SystemExit('Snapshot content differs from the manifest')
+          print(f'Verified {len(files)} files')
+          PY
+      - run: python bt.py help
+      - run: python -m unittest discover -s tests -p test_procs.py
+
+  mac-launcher:
+    if: github.event_name == 'push' || !github.event.pull_request.draft
+    runs-on: macos-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Check both shell launchers and hook entry points
+        run: |
+          test -f inbox_check.py
+          test -f hook.py
+          test -f wt_guard.py
+          bash -c '. ./bt.sh "$PWD" "$(command -v python3)" && bt help'
+          zsh -f -c '. ./bt.sh "$PWD" "$(command -v python3)" && bt help'
+
   unit:
+    if: github.event_name == 'push' || !github.event.pull_request.draft
     strategy:
       fail-fast: false
       matrix:
@@ -11,14 +72,21 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
-      # Windows has no time zone database of its own: zoneinfo reads the tzdata package there, and the queue's
-      # tests check a host policy's time zone
-      - run: python -m pip install tzdata
-      - run: python -m unittest discover -s tests -p test_procs.py
+      - name: Install the Windows time zone database
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $req = Join-Path $env:RUNNER_TEMP 'baton-requirements.txt'
+          'tzdata==2026.6 --hash=sha256:0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec' | Set-Content -Encoding ascii $req
+          python -m pip install --only-binary=:all: --require-hashes -r $req
+      - if: runner.os == 'Windows'
+        run: python -m unittest discover -s tests -p test_procs.py
       - run: python -m unittest discover -s tests -p test_compute_status.py
       - run: python -m unittest discover -s tests -p test_compute_pickup.py
       - run: python -m unittest discover -s mods/compute-queue/bin -p "test_*.py"

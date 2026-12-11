@@ -1,6 +1,18 @@
 # Security
 
-Please use GitHub's private vulnerability reporting for security issues rather than posting sensitive details publicly. Do not include credentials or private session data in a report.
+[Report a vulnerability privately](https://github.com/pipopip/baton/security/advisories/new).
+Include the commit, operating system, affected command and a minimal example.
+Remove credentials, private paths, session transcripts and job output containing
+personal data. Keep security reports out of public issues and pull requests.
+
+## Verifying an export
+
+CI compares the tracked paths and file contents with `PUBLIC-MANIFEST.json`
+on snapshot pull requests and on master. This catches missing or changed files.
+Anyone able to change the export can also change its manifest. Check the source
+of your checkout and review scripts before running them.
+
+## Running Baton
 
 Jobs and hooks execute with your account's privileges. Worktree ownership,
 resource limits and the command classifier prevent coordination mistakes; they

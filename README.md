@@ -47,7 +47,13 @@ bt my-project/feature -Vendor codex
 # Or: bt my-project/feature -Vendor claude
 ```
 
-Start with `bt` so ownership and the capsule are established. Update `.baton/now.md` with the objective, decisions, verification and next action. A worktree's declared exit governs retirement; a PR worktree remains until its work is merged. `bt help` lists every command by task; `bt help wt` shows the worktree options. `bt doctor` checks the installed hooks, profile line and accounts.
+Run `bt doctor` to check the installed hooks, profile and accounts. Start
+the session with `bt` so it claims the worktree and loads its context. Use
+`bt status` to see who owns each worktree.
+
+When you pause or hand off the work, put the objective, key decisions and next
+action in `.baton/now.md`. Keep a PR worktree until the change is merged.
+Run `bt help wt` for worktree and retirement options.
 
 ## Optional compute queue
 

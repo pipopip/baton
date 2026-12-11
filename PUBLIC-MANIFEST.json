@@ -1,7 +1,7 @@
 {
   "files": {
     ".github/workflows/checks.yml": {
-      "output_sha256": "cb52cb4d460b0d1b12cd391093874e08ea103c1fc358a13f888894be0b47bce3"
+      "output_sha256": "918b77b183ee4c273cabbad5da112ffa1a4bbac596cde2a28fee4d96c455a075"
     },
     ".gitignore": {
       "output_sha256": "78876386471ea8d442f7404e7aa53e90aa6b5e331ac066c0b3979733187668de"
@@ -13,16 +13,16 @@
       "output_sha256": "3ef007108fa6105fb5f85c3c6570011b23a23199908b4298c159ddff159196f9"
     },
     "README.md": {
-      "output_sha256": "6c8ec641ce54e9bcef8c81988aa52aca88710634fa2f8e78df334d89d2eab033"
+      "output_sha256": "b17b49d705eb8ca426c974ba8e8ee23b673a9c9f5f81ab3f57f9b62db39d8ce3"
     },
     "ROADMAP.md": {
-      "output_sha256": "8a0d67cf798eaccf2828ebe4e733dda604dc534f130eaa5d78af8ec105f97cce"
+      "output_sha256": "dbd400930d47b40d12825d423effa130cca14c7e5c7df1ea1efb9d1f6f6d7a46"
     },
     "SECURITY.md": {
-      "output_sha256": "6cd34b979db365f2d59dcce4acf59c3b94250672d503c69d69906bb5dfbafe3e"
+      "output_sha256": "cd43a732492a013620f964481683c3d911ec2bdae3e551c7a391661393c8f89f"
     },
     "SUPPORT.md": {
-      "output_sha256": "263042d5e872d691bfff63045e04fc3d6199f50159ea765b8e7408971ddfb8a2"
+      "output_sha256": "0de2dadfb5d310ebaf50835d4a75ccfbbe125ca934dbc3087c1c7f2bc51548be"
     },
     "accounts.toml": {
       "output_sha256": "881d732db02ec04d3d5cd1bfa187b1ad5e3401bf0b4d4677ef18ed49e2af4a74"

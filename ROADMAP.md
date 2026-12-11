@@ -15,7 +15,7 @@ identities, foreground reserves and overnight windows are configurable, and
 returned artifacts have per-file and per-job size limits, bounded streaming and
 SHA-256 verification.
 
-Still open: more than two remote host identities, CI on macOS, and a broader
-client-version test matrix. These are directions, not promises. Resource-policy
-changes should be measured on the target hosts and reconciled with existing
-jobs before increasing concurrency.
+The next testing gaps are launching a real terminal on macOS and checking
+more client versions. Supporting more than two remote host identities also
+remains open. Measure scheduling changes on the target hosts and account for
+existing jobs before increasing concurrency.
